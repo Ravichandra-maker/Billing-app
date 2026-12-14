@@ -13,7 +13,7 @@
     max-width: 100%;
     min-height: 148mm;
     height: auto;
-    padding: 4mm 8mm 5mm 8mm;
+    padding: 5mm 8mm;
     box-sizing: border-box;
     background: #ffffff !important;
     color: #111111 !important;
@@ -61,7 +61,7 @@
     flex-wrap: nowrap;
     gap: 12px;
     border-bottom: 1.5px solid #c5a96e;
-    padding: 0 40px 8px 40px;
+    padding: 20px 40px 8px 40px;
     margin-bottom: 8px;
   }
 
@@ -414,10 +414,11 @@
     }
   }
 
-  /* Print Styles - Permanent alignment across any page size, orientation, or margin setting */
+  /* Print Styles - A5 Landscape (Half A4) with permanent internal alignment */
   @media print {
     @page {
-      margin: 4mm 8mm 8mm 8mm;
+      size: A5 landscape;
+      margin: 4mm 6mm;
     }
 
     html,
@@ -460,10 +461,10 @@
       background: #ffffff !important;
       margin: 0 auto !important;
       width: 100% !important;
-      max-width: 194mm !important;
+      max-width: 198mm !important;
       height: auto !important;
       min-height: 0 !important;
-      padding: 4mm 8mm 5mm 8mm !important;
+      padding: 5mm 8mm !important;
       box-sizing: border-box !important;
       display: flex !important;
       flex-direction: column !important;
