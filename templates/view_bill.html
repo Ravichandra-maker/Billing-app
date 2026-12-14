@@ -7,14 +7,14 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Montserrat:wght@400;500;600;700&display=swap');
 
-  /* Half A4 (A5) Landscape size constraints: 210mm wide x 148mm tall */
+  /* Half A4 (A5) Landscape proportions on screen, fluid & permanent in print */
   .invoice-container {
     width: 210mm;
+    max-width: 100%;
     min-height: 148mm;
     height: auto;
-    padding: 5mm 10mm 4mm 10mm;
+    padding: 6mm 8mm;
     box-sizing: border-box;
-    /* overflow: hidden; */
     background: #ffffff !important;
     color: #111111 !important;
     border: 1.5px solid #c5a96e; /* Elegant gold border */
@@ -26,6 +26,15 @@
     justify-content: space-between;
     box-shadow: 0 4px 20px rgba(0,0,0,0.05);
     position: relative; /* For absolute watermark positioning */
+  }
+
+  .invoice-header,
+  .bill-to-row,
+  .invoice-table-wrapper,
+  .calculations-section,
+  .invoice-footer-note {
+    position: relative;
+    z-index: 1;
   }
 
   .invoice-watermark {
@@ -49,6 +58,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: nowrap;
+    gap: 12px;
     border-bottom: 1.5px solid #c5a96e;
     padding-bottom: 8px;
     margin-bottom: 8px;
@@ -82,6 +93,8 @@
 
   .invoice-meta {
     text-align: right;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 
   .tax-invoice-badge {
@@ -195,16 +208,14 @@
     grid-template-columns: 1.05fr 0.95fr;
     gap: 16px;
     align-items: stretch;
-    flex-grow: 1; /* Maximizes the height to fill portrait card */
-    min-height: 0;
-    margin-bottom: 6px;
+    flex: 1 0 auto;
+    margin-bottom: 8px;
   }
 
   .calculations-left {
     display: flex;
     flex-direction: column;
     justify-content: flex-end; /* Pushes payment info to the bottom! */
-    height: 100%;
     padding-bottom: 6px; /* Matches vertical alignment with signature box text baseline */
   }
 
@@ -214,7 +225,6 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between; /* Totals at top, Signature at bottom */
-    height: 100%;
   }
 
   .payment-info {
@@ -404,18 +414,21 @@
     }
   }
 
-  /* Print Styles */
+  /* Print Styles - Permanent alignment across any page size, orientation, or margin setting */
   @media print {
     @page {
-      size: 210mm 148mm; /* Half A4 (A5) Landscape page print size */
-      margin: 0;
+      margin: 8mm;
     }
 
+    html,
     body {
+      width: 100% !important;
+      height: auto !important;
       background: #ffffff !important;
       color: #000000 !important;
       margin: 0 !important;
       padding: 0 !important;
+      overflow: visible !important;
     }
 
     .no-print,
@@ -428,25 +441,83 @@
     .main-content {
       margin: 0 !important;
       padding: 0 !important;
+      width: 100% !important;
+      min-height: 0 !important;
       background: transparent !important;
     }
 
     .page-content {
+      margin: 0 !important;
       padding: 0 !important;
+      width: 100% !important;
+      max-width: none !important;
     }
 
     .invoice-container {
-      border: none !important;
+      border: 1.5px solid #c5a96e !important;
+      border-radius: 6px !important;
       box-shadow: none !important;
-      margin: 0 !important;
-      border-radius: 0 !important;
-      width: 210mm !important;
-      height: 148mm !important;
-      min-height: 148mm !important;
-      padding: 8mm 10mm !important;
+      background: #ffffff !important;
+      margin: 0 auto !important;
+      width: 100% !important;
+      max-width: 194mm !important;
+      height: auto !important;
+      min-height: 0 !important;
+      padding: 6mm 8mm !important;
       box-sizing: border-box !important;
-      page-break-inside: avoid;
-      overflow: hidden !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-start !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+      overflow: visible !important;
+    }
+
+    .invoice-table-wrapper {
+      overflow: visible !important;
+    }
+
+    .invoice-table-wrapper th,
+    .invoice-table-wrapper td {
+      padding: 5px 4px !important;
+    }
+
+    .invoice-table-wrapper th:not(:first-child),
+    .invoice-table-wrapper td:not(:first-child) {
+      white-space: nowrap !important;
+    }
+
+    .calculations-section {
+      display: grid !important;
+      grid-template-columns: 1.05fr 0.95fr !important;
+      gap: 16px !important;
+      align-items: stretch !important;
+      flex: 0 0 auto !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    .calculations-left {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: flex-end !important;
+      height: auto !important;
+      padding-bottom: 6px !important;
+    }
+
+    .calculations-right {
+      border-left: 1.5px solid #d4af37 !important;
+      padding-left: 16px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      height: auto !important;
+    }
+
+    .invoice-footer-note {
+      flex: 0 0 auto !important;
+      margin-top: 6px !important;
+      padding-top: 5px !important;
     }
   }
 </style>
